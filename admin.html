@@ -1,764 +1,784 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Portfolyo Yönetim Paneli (Yerel) | data.js</title>
+  <title>Portfolio Content Editor — EN &amp; TR Side-by-Side | admin.html</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/style.css" />
   <style>
-    :root {
-      --bg: #f3f5f9;
-      --surface: #ffffff;
-      --subtle: #f8fafc;
-      --text: #0f172a;
-      --muted: #64748b;
-      --border: #cbd5e1;
-      --accent: #2563eb;
-      --accent-hover: #1d4ed8;
-      --danger: #dc2626;
-      --success: #15803d;
-      --radius: 14px;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      padding: 24px 16px 60px;
-      line-height: 1.5;
-    }
-
-    .container {
-      max-width: 1080px;
+    body { padding-bottom: 60px; }
+    .editor-shell {
+      position: relative;
+      z-index: 1;
+      max-width: 1480px;
       margin: 0 auto;
-      display: grid;
-      gap: 20px;
+      padding: 20px 24px 48px;
     }
-
-    .topbar {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px 24px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 16px;
+    .editor-topbar {
       position: sticky;
-      top: 12px;
-      z-index: 20;
-      box-shadow: 0 10px 25px -10px rgba(15, 23, 42, 0.12);
-    }
-
-    .topbar h1 {
-      font-size: 1.25rem;
-      margin-bottom: 4px;
-    }
-
-    .topbar p {
-      font-size: 0.86rem;
-      color: var(--muted);
-    }
-
-    .controls {
+      top: 0;
+      z-index: 30;
       display: flex;
       flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 20px;
+      margin-bottom: 20px;
+      border-radius: var(--radius-lg);
+      background: var(--bg-sidebar);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-md);
+    }
+    .editor-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .editor-brand h1 {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 800;
+    }
+    .editor-brand p {
+      margin: 2px 0 0;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+    }
+    .editor-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .editor-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+    .editor-tab {
+      padding: 9px 15px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      font-size: 0.84rem;
+      font-weight: 600;
+      transition: var(--transition);
+    }
+    .editor-tab:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+    .editor-tab.active {
+      background: var(--accent-strong);
+      border-color: var(--accent-strong);
+      color: #fff;
+    }
+    .bilingual-head {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 12px;
+    }
+    .lang-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      width: fit-content;
+    }
+    .lang-pill.tr {
+      background: var(--accent-2-soft);
+      color: var(--accent-2);
+      border-color: rgba(16, 185, 129, 0.25);
+    }
+    .dual-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    .dual-card-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
       align-items: center;
       gap: 10px;
-    }
-
-    .lang-tabs {
-      display: inline-flex;
-      background: var(--subtle);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 4px;
-      gap: 4px;
-    }
-
-    .tab-btn {
-      border: none;
-      background: transparent;
-      padding: 7px 14px;
-      border-radius: 7px;
-      font-weight: 600;
-      font-size: 0.86rem;
-      cursor: pointer;
-      color: var(--muted);
-    }
-
-    .tab-btn.active {
-      background: var(--accent);
-      color: #ffffff;
-    }
-
-    .btn {
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      padding: 9px 14px;
-      border-radius: 9px;
-      font-weight: 600;
-      font-size: 0.86rem;
-      cursor: pointer;
-    }
-
-    .btn:hover {
-      border-color: var(--accent);
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #ffffff;
-    }
-
-    .btn-primary:hover {
-      background: var(--accent-hover);
-    }
-
-    .btn-danger {
-      color: var(--danger);
-      border-color: #fecaca;
-      background: #fef2f2;
-      padding: 6px 10px;
-      font-size: 0.8rem;
-    }
-
-    .btn-add {
-      background: #eff6ff;
-      color: var(--accent);
-      border-color: #bfdbfe;
-      font-size: 0.84rem;
-      padding: 7px 12px;
-    }
-
-    .status-bar {
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: var(--success);
-      min-height: 20px;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 22px 24px;
-      display: grid;
-      gap: 16px;
-    }
-
-    .card-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
       padding-bottom: 12px;
-      border-bottom: 1px solid #e2e8f0;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
     }
-
-    .card-header h2 {
-      font-size: 1.05rem;
+    .dual-card-title {
+      font-size: 0.94rem;
+      font-weight: 700;
     }
-
-    .grid-2 {
+    .dual-grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
     }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 12px;
-    }
-
-    .field {
-      display: grid;
-      gap: 5px;
-    }
-
-    label {
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--muted);
-    }
-
-    input[type="text"],
-    textarea {
-      width: 100%;
-      padding: 9px 12px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-family: inherit;
-      font-size: 0.9rem;
-      background: var(--subtle);
-      color: var(--text);
-    }
-
-    input[type="text"]:focus,
-    textarea:focus {
-      outline: none;
-      border-color: var(--accent);
-      background: #ffffff;
-    }
-
-    textarea {
-      min-height: 88px;
-      resize: vertical;
-    }
-
-    .sub-item {
-      border: 1px solid #e2e8f0;
-      background: var(--subtle);
-      border-radius: 10px;
-      padding: 14px;
-      display: grid;
-      gap: 12px;
-    }
-
-    .sub-item-top {
+    .dual-col {
       display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+    }
+    .path-check-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .path-badge {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .path-badge.ok {
+      background: var(--accent-2-soft);
+      color: var(--accent-2);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+    .path-badge.missing {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid rgba(244, 63, 94, 0.3);
+    }
+    .path-badge.empty {
+      background: var(--bg-elevated);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+    .status-bar {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--accent-2);
+    }
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: var(--muted);
+      gap: 10px;
+      margin-bottom: 14px;
     }
-
-    .skill-row {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-    }
-
-    .code-box {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.82rem;
-      min-height: 240px;
-      background: #0f172a;
-      color: #e2e8f0;
-    }
-
-    @media (max-width: 760px) {
-      .grid-2,
-      .grid-3 {
+    @media (max-width: 960px) {
+      .dual-grid, .bilingual-head {
         grid-template-columns: 1fr;
+      }
+      .editor-shell {
+        padding: 12px 14px 40px;
       }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header class="topbar">
-      <div>
-        <h1>Portfolyo İçerik Yöneticisi (Yerel)</h1>
-        <p>Değişiklikleri yapıp <strong>data.js Olarak İndir</strong> veya <strong>Kodu Kopyala</strong> ile <code>js/data.js</code> dosyasını güncelle.</p>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--1" aria-hidden="true"></div>
+
+  <div class="editor-shell">
+    <header class="editor-topbar">
+      <div class="editor-brand">
+        <a href="./index.html" class="btn btn-ghost btn-sm">← Preview Site</a>
+        <div>
+          <h1>Bilingual Portfolio Editor <span class="mono" style="color:var(--accent)">(admin.html)</span></h1>
+          <p id="saveStatus">Local-only draft · synced with localStorage (eren_portfolio_data_v2)</p>
+        </div>
       </div>
 
-      <div class="controls">
-        <div class="lang-tabs">
-          <button type="button" class="tab-btn active" data-lang="tr">Türkçe (TR)</button>
-          <button type="button" class="tab-btn" data-lang="en">İngilizce (EN)</button>
-        </div>
-        <button type="button" class="btn btn-primary" id="downloadBtn">data.js Olarak İndir</button>
-        <button type="button" class="btn" id="copyBtn">Kodu Kopyala</button>
+      <div class="editor-actions">
+        <button type="button" class="btn btn-ghost btn-sm" id="themeBtn">Light Mode</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="copyBtn">Copy js/data.js Code</button>
+        <button type="button" class="btn btn-primary btn-sm" id="downloadBtn">Download Updated js/data.js</button>
+        <button type="button" class="btn btn-danger-ghost btn-sm" id="resetBtn">Reset to File Defaults</button>
       </div>
     </header>
 
-    <div class="status-bar" id="statusBar"></div>
-
-    <!-- SOL KENARLIK -->
-    <section class="card">
-      <div class="card-header">
-        <h2 id="sidebarSectionTitle">Sol Kenarlık & İletişim Bilgileri (TR)</h2>
-      </div>
-      <div class="grid-2">
-        <div class="field">
-          <label>Ad Soyad</label>
-          <input type="text" id="sbName" />
-        </div>
-        <div class="field">
-          <label>Unvan / Rol</label>
-          <input type="text" id="sbRole" />
-        </div>
-        <div class="field">
-          <label>Konum</label>
-          <input type="text" id="sbLocation" />
-        </div>
-        <div class="field">
-          <label>E-posta</label>
-          <input type="text" id="sbEmail" />
-        </div>
-        <div class="field" style="grid-column: 1 / -1;">
-          <label>CV PDF Dosya Yolu</label>
-          <input type="text" id="sbCvUrl" placeholder="cv/Eren_Simsir_CV_Is_Analisti_ERP.pdf" />
-        </div>
-      </div>
-
-      <div class="card-header" style="border-bottom:none; padding-bottom:0;">
-        <h2 style="font-size:0.95rem;">Sosyal / Profil Bağlantıları</h2>
-        <button type="button" class="btn btn-add" id="addLinkBtn">+ Bağlantı Ekle</button>
-      </div>
-      <div id="linksContainer" style="display:grid; gap:10px;"></div>
-    </section>
-
-    <!-- HAKKIMDA -->
-    <section class="card">
-      <div class="card-header">
-        <h2 id="aboutSectionTitle">Hakkımda (TR)</h2>
-      </div>
-      <div class="field">
-        <label>Özet Metni</label>
-        <textarea id="aboutInput" style="min-height:110px;"></textarea>
-      </div>
-    </section>
-
-    <!-- DENEYİM -->
-    <section class="card">
-      <div class="card-header">
-        <h2 id="expSectionTitle">Deneyim (TR)</h2>
-        <button type="button" class="btn btn-add" id="addExpBtn">+ Deneyim Ekle</button>
-      </div>
-      <div id="expContainer" style="display:grid; gap:12px;"></div>
-    </section>
-
-    <!-- EĞİTİM -->
-    <section class="card">
-      <div class="card-header">
-        <h2 id="eduSectionTitle">Eğitim (TR)</h2>
-        <button type="button" class="btn btn-add" id="addEduBtn">+ Eğitim Ekle</button>
-      </div>
-      <div id="eduContainer" style="display:grid; gap:12px;"></div>
-    </section>
-
-    <!-- YETENEKLER & DİL -->
-    <div class="grid-2">
-      <section class="card">
-        <div class="card-header">
-          <h2 id="skillsSectionTitle">Yetenekler (TR)</h2>
-          <button type="button" class="btn btn-add" id="addSkillBtn">+ Yetenek Ekle</button>
-        </div>
-        <div id="skillsContainer" style="display:grid; gap:8px;"></div>
-      </section>
-
-      <section class="card">
-        <div class="card-header">
-          <h2 id="langsSectionTitle">Yabancı Diller (TR)</h2>
-          <button type="button" class="btn btn-add" id="addLangBtn">+ Dil Ekle</button>
-        </div>
-        <div id="langsContainer" style="display:grid; gap:8px;"></div>
-      </section>
+    <div class="dual-card" style="padding:12px 16px;margin-bottom:16px;border-color:rgba(245,158,11,0.35);background:rgba(245,158,11,0.08);font-size:0.83rem;color:var(--text-secondary);">
+      <strong style="color:var(--text);">Local-only draft mode:</strong> This static editor saves changes only in your browser's <code>localStorage</code> (<code>eren_portfolio_data_v2</code>) for instant preview on <code>./index.html</code>. No server or password is used. To publish changes permanently to GitHub Pages, click <strong>Download Updated js/data.js</strong> and replace <code>./js/data.js</code> in your repository.
     </div>
 
-    <!-- PROJELER -->
-    <section class="card">
-      <div class="card-header">
-        <h2 id="projSectionTitle">Projeler & PDF Özet Kartları (TR)</h2>
-        <button type="button" class="btn btn-add" id="addProjBtn">+ Proje Ekle</button>
-      </div>
-      <div id="projContainer" style="display:grid; gap:12px;"></div>
-    </section>
+    <nav class="editor-tabs" id="editorTabs" role="tablist">
+      <button type="button" class="editor-tab active" data-tab="profile">Profile &amp; Sidebar</button>
+      <button type="button" class="editor-tab" data-tab="about">About Me</button>
+      <button type="button" class="editor-tab" data-tab="experience">Experience</button>
+      <button type="button" class="editor-tab" data-tab="education">Education</button>
+      <button type="button" class="editor-tab" data-tab="skills">Skills &amp; Languages</button>
+      <button type="button" class="editor-tab" data-tab="projects">Projects</button>
+      <button type="button" class="editor-tab" data-tab="certificates">Certificates</button>
+    </nav>
 
-    <!-- SERTİFİKALAR -->
-    <section class="card">
-      <div class="card-header">
-        <h2 id="certSectionTitle">Sertifikalar (TR)</h2>
-        <button type="button" class="btn btn-add" id="addCertBtn">+ Sertifika Ekle</button>
-      </div>
-      <div id="certContainer" style="display:grid; gap:12px;"></div>
-    </section>
+    <div class="bilingual-head">
+      <span class="lang-pill">EN · English</span>
+      <span class="lang-pill tr">TR · Türkçe</span>
+    </div>
 
-    <!-- CANLI KOD ÇIKTISI -->
-    <section class="card">
-      <div class="card-header">
-        <h2>Oluşturulan `js/data.js` Kodu (Canlı Önizleme)</h2>
-      </div>
-      <textarea id="outputCode" class="code-box" readonly></textarea>
-    </section>
+    <main id="editorMain"></main>
   </div>
 
-  <script src="js/data.js"></script>
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="./js/data.js"></script>
   <script>
     (function () {
-      const state =
-        typeof PORTFOLIO_DATA !== "undefined"
-          ? JSON.parse(JSON.stringify(PORTFOLIO_DATA))
-          : { ui: { tr: {}, en: {} }, tr: {}, en: {} };
+      "use strict";
 
-      let activeLang = "tr";
+      const STORAGE_KEY_DATA = "eren_portfolio_data_v2";
+      const STORAGE_KEY_THEME = "eren_portfolio_theme";
 
-      const statusBar = document.getElementById("statusBar");
-      const outputCode = document.getElementById("outputCode");
+      let activeTab = "profile";
+      let data = loadData();
 
-      function showStatus(msg) {
-        statusBar.textContent = msg;
-        clearTimeout(showStatus._t);
-        showStatus._t = setTimeout(() => {
-          statusBar.textContent = "";
-        }, 3200);
+      function deepClone(o) {
+        return JSON.parse(JSON.stringify(o));
       }
 
-      function getLangData() {
-        if (!state[activeLang]) {
-          state[activeLang] = {
-            sidebar: { name: "", role: "", location: "", email: "", cvUrl: "", links: [] },
-            about: "",
-            experience: [],
-            education: [],
-            skills: [],
-            languages: [],
-            projects: [],
-            certificates: []
-          };
+      function loadData() {
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY_DATA);
+          if (saved) {
+            const parsed = JSON.parse(saved);
+            if (parsed && parsed.en && parsed.tr) return parsed;
+          }
+        } catch (e) {
+          console.warn("Could not load saved data", e);
         }
-        return state[activeLang];
+        return deepClone(window.DEFAULT_PORTFOLIO_DATA);
       }
 
-      function generateFileText() {
-        return "const PORTFOLIO_DATA = " + JSON.stringify(state, null, 2) + ";\n";
+      function save() {
+        try {
+          localStorage.setItem(STORAGE_KEY_DATA, JSON.stringify(data));
+          const now = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+          document.getElementById("saveStatus").textContent = `Saved to localStorage at ${now}`;
+        } catch (e) {
+          toast("Failed to save to localStorage", "error");
+        }
       }
 
-      function syncCodePreview() {
-        outputCode.value = generateFileText();
-      }
-
-      function updateTitles() {
-        const tag = activeLang.toUpperCase();
-        document.getElementById("sidebarSectionTitle").textContent = `Sol Kenarlık & İletişim Bilgileri (${tag})`;
-        document.getElementById("aboutSectionTitle").textContent = `Hakkımda (${tag})`;
-        document.getElementById("expSectionTitle").textContent = `Deneyim (${tag})`;
-        document.getElementById("eduSectionTitle").textContent = `Eğitim (${tag})`;
-        document.getElementById("skillsSectionTitle").textContent = `Yetenekler (${tag})`;
-        document.getElementById("langsSectionTitle").textContent = `Yabancı Diller (${tag})`;
-        document.getElementById("projSectionTitle").textContent = `Projeler & PDF Özet Kartları (${tag})`;
-        document.getElementById("certSectionTitle").textContent = `Sertifikalar (${tag})`;
-      }
-
-      function renderForm() {
-        updateTitles();
-        const d = getLangData();
-        const sb = d.sidebar || (d.sidebar = { links: [] });
-
-        const sbName = document.getElementById("sbName");
-        const sbRole = document.getElementById("sbRole");
-        const sbLocation = document.getElementById("sbLocation");
-        const sbEmail = document.getElementById("sbEmail");
-        const sbCvUrl = document.getElementById("sbCvUrl");
-        const aboutInput = document.getElementById("aboutInput");
-
-        sbName.value = sb.name || "";
-        sbRole.value = sb.role || "";
-        sbLocation.value = sb.location || "";
-        sbEmail.value = sb.email || "";
-        sbCvUrl.value = sb.cvUrl || "";
-        aboutInput.value = d.about || "";
-
-        sbName.oninput = (e) => { sb.name = e.target.value; syncCodePreview(); };
-        sbRole.oninput = (e) => { sb.role = e.target.value; syncCodePreview(); };
-        sbLocation.oninput = (e) => { sb.location = e.target.value; syncCodePreview(); };
-        sbEmail.oninput = (e) => { sb.email = e.target.value; syncCodePreview(); };
-        sbCvUrl.oninput = (e) => { sb.cvUrl = e.target.value; syncCodePreview(); };
-        aboutInput.oninput = (e) => { d.about = e.target.value; syncCodePreview(); };
-
-        // Links
-        const linksContainer = document.getElementById("linksContainer");
-        linksContainer.innerHTML = "";
-        (sb.links || []).forEach((link, idx) => {
-          const row = document.createElement("div");
-          row.className = "grid-3";
-          row.style.gridTemplateColumns = "1fr 2fr auto";
-          row.innerHTML = `
-            <input type="text" placeholder="Etiket (LinkedIn)" value="${escapeAttr(link.label)}" />
-            <input type="text" placeholder="https://..." value="${escapeAttr(link.url)}" />
-            <button type="button" class="btn btn-danger">Sil</button>
-          `;
-          const inputs = row.querySelectorAll("input");
-          inputs[0].oninput = (e) => { link.label = e.target.value; syncCodePreview(); };
-          inputs[1].oninput = (e) => { link.url = e.target.value; syncCodePreview(); };
-          row.querySelector("button").onclick = () => {
-            sb.links.splice(idx, 1);
-            renderForm();
-          };
-          linksContainer.appendChild(row);
-        });
-
-        // Experience
-        const expContainer = document.getElementById("expContainer");
-        expContainer.innerHTML = "";
-        (d.experience || []).forEach((item, idx) => {
-          const box = document.createElement("div");
-          box.className = "sub-item";
-          box.innerHTML = `
-            <div class="sub-item-top">
-              <span>Deneyim #${idx + 1}</span>
-              <button type="button" class="btn btn-danger">Sil</button>
-            </div>
-            <div class="grid-3">
-              <div class="field"><label>Pozisyon</label><input type="text" value="${escapeAttr(item.title)}" /></div>
-              <div class="field"><label>Kurum · Şehir</label><input type="text" value="${escapeAttr(item.company)}" /></div>
-              <div class="field"><label>Tarih Aralığı</label><input type="text" value="${escapeAttr(item.period)}" /></div>
-            </div>
-            <div class="field"><label>Açıklama</label><textarea>${escapeHtml(item.summary)}</textarea></div>
-          `;
-          const inputs = box.querySelectorAll("input");
-          const textarea = box.querySelector("textarea");
-          inputs[0].oninput = (e) => { item.title = e.target.value; syncCodePreview(); };
-          inputs[1].oninput = (e) => { item.company = e.target.value; syncCodePreview(); };
-          inputs[2].oninput = (e) => { item.period = e.target.value; syncCodePreview(); };
-          textarea.oninput = (e) => { item.summary = e.target.value; syncCodePreview(); };
-          box.querySelector("button").onclick = () => {
-            d.experience.splice(idx, 1);
-            renderForm();
-          };
-          expContainer.appendChild(box);
-        });
-
-        // Education
-        const eduContainer = document.getElementById("eduContainer");
-        eduContainer.innerHTML = "";
-        (d.education || []).forEach((item, idx) => {
-          const box = document.createElement("div");
-          box.className = "sub-item";
-          box.innerHTML = `
-            <div class="sub-item-top">
-              <span>Eğitim #${idx + 1}</span>
-              <button type="button" class="btn btn-danger">Sil</button>
-            </div>
-            <div class="grid-3">
-              <div class="field"><label>Bölüm / Derece</label><input type="text" value="${escapeAttr(item.degree)}" /></div>
-              <div class="field"><label>Okul / Üniversite</label><input type="text" value="${escapeAttr(item.school)}" /></div>
-              <div class="field"><label>Dönem / Not</label><input type="text" value="${escapeAttr(item.period)}" /></div>
-            </div>
-          `;
-          const inputs = box.querySelectorAll("input");
-          inputs[0].oninput = (e) => { item.degree = e.target.value; syncCodePreview(); };
-          inputs[1].oninput = (e) => { item.school = e.target.value; syncCodePreview(); };
-          inputs[2].oninput = (e) => { item.period = e.target.value; syncCodePreview(); };
-          box.querySelector("button").onclick = () => {
-            d.education.splice(idx, 1);
-            renderForm();
-          };
-          eduContainer.appendChild(box);
-        });
-
-        // Skills
-        const skillsContainer = document.getElementById("skillsContainer");
-        skillsContainer.innerHTML = "";
-        (d.skills || []).forEach((skill, idx) => {
-          const row = document.createElement("div");
-          row.className = "skill-row";
-          row.innerHTML = `
-            <input type="text" value="${escapeAttr(skill)}" />
-            <button type="button" class="btn btn-danger">Sil</button>
-          `;
-          row.querySelector("input").oninput = (e) => {
-            d.skills[idx] = e.target.value;
-            syncCodePreview();
-          };
-          row.querySelector("button").onclick = () => {
-            d.skills.splice(idx, 1);
-            renderForm();
-          };
-          skillsContainer.appendChild(row);
-        });
-
-        // Languages
-        const langsContainer = document.getElementById("langsContainer");
-        langsContainer.innerHTML = "";
-        (d.languages || []).forEach((lang, idx) => {
-          const row = document.createElement("div");
-          row.className = "skill-row";
-          row.innerHTML = `
-            <input type="text" placeholder="Dil" value="${escapeAttr(lang.language)}" />
-            <input type="text" placeholder="Seviye (A2)" value="${escapeAttr(lang.level)}" style="max-width:120px;" />
-            <button type="button" class="btn btn-danger">Sil</button>
-          `;
-          const inputs = row.querySelectorAll("input");
-          inputs[0].oninput = (e) => { lang.language = e.target.value; syncCodePreview(); };
-          inputs[1].oninput = (e) => { lang.level = e.target.value; syncCodePreview(); };
-          row.querySelector("button").onclick = () => {
-            d.languages.splice(idx, 1);
-            renderForm();
-          };
-          langsContainer.appendChild(row);
-        });
-
-        // Projects
-        const projContainer = document.getElementById("projContainer");
-        projContainer.innerHTML = "";
-        (d.projects || []).forEach((proj, idx) => {
-          const box = document.createElement("div");
-          box.className = "sub-item";
-          box.innerHTML = `
-            <div class="sub-item-top">
-              <span>Proje #${idx + 1}</span>
-              <button type="button" class="btn btn-danger">Sil</button>
-            </div>
-            <div class="grid-2">
-              <div class="field"><label>Proje Başlığı</label><input type="text" value="${escapeAttr(proj.title)}" /></div>
-              <div class="field"><label>PDF Dosya Yolu</label><input type="text" value="${escapeAttr(proj.pdfUrl)}" placeholder="projects/proje.pdf" /></div>
-              <div class="field"><label>Kullanılan Araçlar (virgülle ayır)</label><input type="text" value="${escapeAttr((proj.tools || []).join(", "))}" /></div>
-              <div class="field"><label>Sağlanan Çıktı</label><input type="text" value="${escapeAttr(proj.output)}" /></div>
-            </div>
-            <div class="field"><label>Kısa Özet</label><textarea>${escapeHtml(proj.summary)}</textarea></div>
-          `;
-          const inputs = box.querySelectorAll("input");
-          const textarea = box.querySelector("textarea");
-          inputs[0].oninput = (e) => { proj.title = e.target.value; syncCodePreview(); };
-          inputs[1].oninput = (e) => { proj.pdfUrl = e.target.value; syncCodePreview(); };
-          inputs[2].oninput = (e) => {
-            proj.tools = e.target.value.split(",").map((s) => s.trim()).filter(Boolean);
-            syncCodePreview();
-          };
-          inputs[3].oninput = (e) => { proj.output = e.target.value; syncCodePreview(); };
-          textarea.oninput = (e) => { proj.summary = e.target.value; syncCodePreview(); };
-          box.querySelector("button").onclick = () => {
-            d.projects.splice(idx, 1);
-            renderForm();
-          };
-          projContainer.appendChild(box);
-        });
-
-        // Certificates
-        const certContainer = document.getElementById("certContainer");
-        certContainer.innerHTML = "";
-        (d.certificates || []).forEach((cert, idx) => {
-          const box = document.createElement("div");
-          box.className = "sub-item";
-          box.innerHTML = `
-            <div class="sub-item-top">
-              <span>Sertifika #${idx + 1}</span>
-              <button type="button" class="btn btn-danger">Sil</button>
-            </div>
-            <div class="grid-2">
-              <div class="field"><label>Sertifika Adı</label><input type="text" value="${escapeAttr(cert.title)}" /></div>
-              <div class="field"><label>Veren Kurum</label><input type="text" value="${escapeAttr(cert.issuer)}" /></div>
-              <div class="field"><label>Yıl</label><input type="text" value="${escapeAttr(cert.year)}" /></div>
-              <div class="field"><label>PDF Dosya Yolu</label><input type="text" value="${escapeAttr(cert.pdfUrl)}" placeholder="certificates/sertifika.pdf" /></div>
-            </div>
-          `;
-          const inputs = box.querySelectorAll("input");
-          inputs[0].oninput = (e) => { cert.title = e.target.value; syncCodePreview(); };
-          inputs[1].oninput = (e) => { cert.issuer = e.target.value; syncCodePreview(); };
-          inputs[2].oninput = (e) => { cert.year = e.target.value; syncCodePreview(); };
-          inputs[3].oninput = (e) => { cert.pdfUrl = e.target.value; syncCodePreview(); };
-          box.querySelector("button").onclick = () => {
-            d.certificates.splice(idx, 1);
-            renderForm();
-          };
-          certContainer.appendChild(box);
-        });
-
-        syncCodePreview();
-      }
-
-      function escapeAttr(val) {
-        return String(val || "")
+      function esc(v) {
+        return String(v ?? "")
           .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
           .replace(/"/g, "&quot;")
-          .replace(/</g, "&lt;")
-          .replace(/>/g, "&gt;");
+          .replace(/'/g, "&#39;");
       }
 
-      function escapeHtml(val) {
-        return String(val || "")
-          .replace(/&/g, "&amp;")
-          .replace(/</g, "&lt;")
-          .replace(/>/g, "&gt;");
+      function toast(msg, type = "success") {
+        const c = document.getElementById("toastContainer");
+        const el = document.createElement("div");
+        el.className = `toast ${type}`;
+        el.textContent = msg;
+        c.appendChild(el);
+        setTimeout(() => el.remove(), 3000);
       }
 
-      // Tab switch
-      document.querySelectorAll(".tab-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
-          btn.classList.add("active");
-          activeLang = btn.getAttribute("data-lang");
-          renderForm();
+      function applyTheme(theme) {
+        const next = theme === "light" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", next);
+        localStorage.setItem(STORAGE_KEY_THEME, next);
+        document.getElementById("themeBtn").textContent = next === "dark" ? "Light Mode" : "Dark Mode";
+      }
+
+      function moveItem(arr, i, d) {
+        const t = i + d;
+        if (!arr || t < 0 || t >= arr.length) return;
+        [arr[i], arr[t]] = [arr[t], arr[i]];
+      }
+
+      async function verifyPath(url, badgeEl) {
+        if (!badgeEl) return;
+        if (!url || !url.trim()) {
+          badgeEl.className = "path-badge empty";
+          badgeEl.textContent = "No file";
+          return;
+        }
+        const trimmed = url.trim();
+        const normalized = /^(https?:|mailto:|tel:|\.{1,2}\/)/i.test(trimmed) ? trimmed : `./${trimmed.replace(/^\/+/, "")}`;
+        try {
+          const res = await fetch(encodeURI(normalized), { method: "HEAD" });
+          if (res.ok) {
+            badgeEl.className = "path-badge ok";
+            badgeEl.textContent = "✓ File OK";
+          } else {
+            badgeEl.className = "path-badge missing";
+            badgeEl.textContent = `✕ ${res.status}`;
+          }
+        } catch (e) {
+          badgeEl.className = "path-badge missing";
+          badgeEl.textContent = "✕ Check failed";
+        }
+      }
+
+      function render() {
+        const main = document.getElementById("editorMain");
+        if (activeTab === "profile") renderProfile(main);
+        else if (activeTab === "about") renderAbout(main);
+        else if (activeTab === "experience") renderArraySection(main, "experience", "items", "Role", ["role", "company", "location", "period", "type", "summary", "highlights", "tags"]);
+        else if (activeTab === "education") renderArraySection(main, "education", "items", "Degree", ["school", "degree", "period", "badge", "details"]);
+        else if (activeTab === "skills") renderSkills(main);
+        else if (activeTab === "projects") renderArraySection(main, "projects", "items", "Project", ["title", "category", "year", "summary", "keyOutput", "tools", "pdfUrl"]);
+        else if (activeTab === "certificates") renderArraySection(main, "certificates", "items", "Certificate", ["title", "issuer", "year", "category", "pdfUrl"]);
+      }
+
+      function renderProfile(main) {
+        const en = data.en.profile;
+        const tr = data.tr.profile;
+        main.innerHTML = `
+          <div class="dual-card">
+            <div class="dual-card-head">
+              <span class="dual-card-title">Profile, Headline &amp; Contact</span>
+              <span class="mono" style="font-size:0.72rem;color:var(--text-muted)">Shared links &amp; localized headlines</span>
+            </div>
+            <div class="dual-grid">
+              <div class="dual-col">
+                ${field("Name", "en", "name", en.name)}
+                ${field("Role Headline (EN)", "en", "role", en.role)}
+                ${textarea("Hero Tagline (EN)", "en", "tagline", en.tagline)}
+                ${field("Role Badges (comma-separated)", "en", "roleBadges", (en.roleBadges || []).join(", "))}
+                ${field("Location (EN)", "en", "location", en.location)}
+                ${field("Email", "en", "email", en.email)}
+                ${field("Phone", "en", "phone", en.phone || "")}
+                ${field("Website URL", "en", "website", en.website || "")}
+                ${field("LinkedIn URL", "en", "linkedin", en.linkedin)}
+                ${field("GitHub URL", "en", "github", en.github)}
+                <div class="form-group">
+                  <label class="form-label">CV File Path (EN)</label>
+                  <div class="path-check-row">
+                    <input class="form-input" data-lang="en" data-key="cvUrl" value="${esc(en.cvUrl)}" />
+                    <span class="path-badge empty" id="cvBadgeEn">…</span>
+                  </div>
+                </div>
+              </div>
+              <div class="dual-col">
+                ${field("Ad Soyad", "tr", "name", tr.name)}
+                ${field("Rol Başlığı (TR)", "tr", "role", tr.role)}
+                ${textarea("Hero Açıklama (TR)", "tr", "tagline", tr.tagline)}
+                ${field("Rol Rozetleri (virgülle ayırın)", "tr", "roleBadges", (tr.roleBadges || []).join(", "))}
+                ${field("Konum (TR)", "tr", "location", tr.location)}
+                ${field("E-posta", "tr", "email", tr.email)}
+                ${field("Telefon", "tr", "phone", tr.phone || "")}
+                ${field("Web Sitesi URL", "tr", "website", tr.website || "")}
+                ${field("LinkedIn URL", "tr", "linkedin", tr.linkedin)}
+                ${field("GitHub URL", "tr", "github", tr.github)}
+                <div class="form-group">
+                  <label class="form-label">CV Dosya Yolu (TR)</label>
+                  <div class="path-check-row">
+                    <input class="form-input" data-lang="tr" data-key="cvUrl" value="${esc(tr.cvUrl)}" />
+                    <span class="path-badge empty" id="cvBadgeTr">…</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+
+        verifyPath(en.cvUrl, document.getElementById("cvBadgeEn"));
+        verifyPath(tr.cvUrl, document.getElementById("cvBadgeTr"));
+
+        main.querySelectorAll("[data-key]").forEach((el) => {
+          el.addEventListener("input", () => {
+            const lang = el.dataset.lang;
+            const key = el.dataset.key;
+            if (key === "roleBadges") {
+              data[lang].profile[key] = el.value.split(",").map((s) => s.trim()).filter(Boolean);
+            } else {
+              data[lang].profile[key] = el.value;
+            }
+            if (key === "cvUrl") {
+              verifyPath(el.value, document.getElementById(lang === "en" ? "cvBadgeEn" : "cvBadgeTr"));
+            }
+            save();
+          });
         });
-      });
+      }
 
-      // Add buttons
-      document.getElementById("addLinkBtn").onclick = () => {
-        const sb = getLangData().sidebar;
-        sb.links = sb.links || [];
-        sb.links.push({ label: "", url: "" });
-        renderForm();
-      };
+      function renderAbout(main) {
+        const en = data.en.about;
+        const tr = data.tr.about;
+        main.innerHTML = `
+          <div class="dual-card">
+            <div class="dual-card-head">
+              <span class="dual-card-title">About Me Section</span>
+            </div>
+            <div class="dual-grid">
+              <div class="dual-col">
+                ${field("Section Title", "en", "sectionTitle", en.sectionTitle)}
+                ${field("Subtitle", "en", "sectionSubtitle", en.sectionSubtitle)}
+                ${textarea("Lead Statement", "en", "lead", en.lead, 90)}
+                ${textarea("Body Paragraphs (blank line between)", "en", "paragraphs", (en.paragraphs || []).join("\n\n"), 140)}
+              </div>
+              <div class="dual-col">
+                ${field("Bölüm Başlığı", "tr", "sectionTitle", tr.sectionTitle)}
+                ${field("Alt Başlık", "tr", "sectionSubtitle", tr.sectionSubtitle)}
+                ${textarea("Özet Giriş", "tr", "lead", tr.lead, 90)}
+                ${textarea("Paragraflar (arada boş satır bırakın)", "tr", "paragraphs", (tr.paragraphs || []).join("\n\n"), 140)}
+              </div>
+            </div>
+          </div>
+        `;
+        main.querySelectorAll("[data-key]").forEach((el) => {
+          el.addEventListener("input", () => {
+            const lang = el.dataset.lang;
+            const key = el.dataset.key;
+            if (key === "paragraphs") {
+              data[lang].about.paragraphs = el.value.split(/\n\s*\n/).map((s) => s.trim()).filter(Boolean);
+            } else {
+              data[lang].about[key] = el.value;
+            }
+            save();
+          });
+        });
+      }
 
-      document.getElementById("addExpBtn").onclick = () => {
-        const d = getLangData();
-        d.experience = d.experience || [];
-        d.experience.unshift({ period: "", title: "", company: "", summary: "" });
-        renderForm();
-      };
+      function renderSkills(main) {
+        const enCats = data.en.skills.categories || [];
+        const trCats = data.tr.skills.categories || [];
+        const count = Math.max(enCats.length, trCats.length);
 
-      document.getElementById("addEduBtn").onclick = () => {
-        const d = getLangData();
-        d.education = d.education || [];
-        d.education.unshift({ period: "", degree: "", school: "" });
-        renderForm();
-      };
+        main.innerHTML = `
+          <div class="toolbar-row">
+            <button type="button" class="btn btn-primary btn-sm" id="addSkillCat">+ Add Skill Category (EN &amp; TR)</button>
+          </div>
+          ${Array.from({ length: count })
+            .map((_, i) => {
+              const e = enCats[i] || { title: "", items: [] };
+              const t = trCats[i] || { title: "", items: [] };
+              return `
+                <div class="dual-card" data-idx="${i}">
+                  <div class="dual-card-head">
+                    <span class="dual-card-title">${i + 1}. ${esc(e.title || t.title || "Skill Category")}</span>
+                    <div class="admin-item-actions">
+                      <button type="button" class="mini-btn" data-move="-1" ${i === 0 ? "disabled" : ""}>↑</button>
+                      <button type="button" class="mini-btn" data-move="1" ${i === count - 1 ? "disabled" : ""}>↓</button>
+                      <button type="button" class="mini-btn danger" data-del>Delete</button>
+                    </div>
+                  </div>
+                  <div class="dual-grid">
+                    <div class="dual-col">
+                      <div class="form-group">
+                        <label class="form-label">Category Title (EN)</label>
+                        <input class="form-input" data-l="en" data-sf="title" value="${esc(e.title)}" />
+                      </div>
+                      <div class="form-group">
+                        <label class="form-label">Skills (Name | Level, one per line)</label>
+                        <textarea class="form-textarea" style="min-height:110px" data-l="en" data-sf="items">${esc((e.items || []).map((s) => `${s.name} | ${s.level}`).join("\n"))}</textarea>
+                      </div>
+                    </div>
+                    <div class="dual-col">
+                      <div class="form-group">
+                        <label class="form-label">Kategori Başlığı (TR)</label>
+                        <input class="form-input" data-l="tr" data-sf="title" value="${esc(t.title)}" />
+                      </div>
+                      <div class="form-group">
+                        <label class="form-label">Yetkinlikler (İsim | Seviye, satır başına bir)</label>
+                        <textarea class="form-textarea" style="min-height:110px" data-l="tr" data-sf="items">${esc((t.items || []).map((s) => `${s.name} | ${s.level}`).join("\n"))}</textarea>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              `;
+            })
+            .join("")}
+        `;
 
-      document.getElementById("addSkillBtn").onclick = () => {
-        const d = getLangData();
-        d.skills = d.skills || [];
-        d.skills.push("");
-        renderForm();
-      };
+        document.getElementById("addSkillCat").addEventListener("click", () => {
+          const id = `skill-cat-${Date.now()}`;
+          data.en.skills.categories.push({ id, title: "New Category", icon: "layers", items: [] });
+          data.tr.skills.categories.push({ id, title: "Yeni Kategori", icon: "layers", items: [] });
+          save();
+          render();
+        });
 
-      document.getElementById("addLangBtn").onclick = () => {
-        const d = getLangData();
-        d.languages = d.languages || [];
-        d.languages.push({ language: "", level: "" });
-        renderForm();
-      };
+        main.querySelectorAll(".dual-card").forEach((card) => {
+          const idx = Number(card.dataset.idx);
+          card.querySelectorAll("[data-move]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const delta = Number(btn.dataset.move);
+              moveItem(data.en.skills.categories, idx, delta);
+              moveItem(data.tr.skills.categories, idx, delta);
+              save();
+              render();
+            });
+          });
+          card.querySelector("[data-del]").addEventListener("click", () => {
+            data.en.skills.categories.splice(idx, 1);
+            data.tr.skills.categories.splice(idx, 1);
+            save();
+            render();
+          });
+          card.querySelectorAll("[data-sf]").forEach((el) => {
+            el.addEventListener("input", () => {
+              const lang = el.dataset.l;
+              const sf = el.dataset.sf;
+              if (sf === "title") {
+                data[lang].skills.categories[idx].title = el.value;
+              } else {
+                data[lang].skills.categories[idx].items = el.value
+                  .split("\n")
+                  .map((line) => line.trim())
+                  .filter(Boolean)
+                  .map((line) => {
+                    const [name, level] = line.split("|");
+                    return { name: (name || "").trim(), level: (level || "").trim() };
+                  });
+              }
+              save();
+            });
+          });
+        });
+      }
 
-      document.getElementById("addProjBtn").onclick = () => {
-        const d = getLangData();
-        d.projects = d.projects || [];
-        d.projects.unshift({ title: "", summary: "", tools: [], output: "", pdfUrl: "projects/" });
-        renderForm();
-      };
+      function renderArraySection(main, sectionKey, listKey, singularLabel, fields) {
+        const enList = data.en[sectionKey][listKey] || [];
+        const trList = data.tr[sectionKey][listKey] || [];
+        const count = Math.max(enList.length, trList.length);
 
-      document.getElementById("addCertBtn").onclick = () => {
-        const d = getLangData();
-        d.certificates = d.certificates || [];
-        d.certificates.unshift({ title: "", issuer: "", year: "2026", pdfUrl: "certificates/" });
-        renderForm();
-      };
+        const isPathField = (f) => f === "pdfUrl";
+        const isTextarea = (f) => f === "summary" || f === "details" || f === "highlights";
+        const isCommaList = (f) => f === "tags" || f === "tools";
+        const isLineList = (f) => f === "highlights";
 
-      // Export buttons
-      document.getElementById("downloadBtn").onclick = () => {
-        const blob = new Blob([generateFileText()], { type: "application/javascript;charset=utf-8" });
+        main.innerHTML = `
+          <div class="toolbar-row">
+            <button type="button" class="btn btn-primary btn-sm" id="addItemBtn">+ Add ${singularLabel} (EN &amp; TR)</button>
+            ${isPathField("pdfUrl") && (sectionKey === "certificates" || sectionKey === "projects") ? `<button type="button" class="btn btn-secondary btn-sm" id="checkAllPathsBtn">Verify All PDF Paths</button>` : ""}
+          </div>
+          ${Array.from({ length: count })
+            .map((_, i) => {
+              const e = enList[i] || {};
+              const t = trList[i] || {};
+              const heading = e.title || e.role || e.school || t.title || t.role || singularLabel;
+              return `
+                <div class="dual-card" data-idx="${i}">
+                  <div class="dual-card-head">
+                    <span class="dual-card-title">${i + 1}. ${esc(heading)}</span>
+                    <div class="admin-item-actions">
+                      <button type="button" class="mini-btn" data-move="-1" ${i === 0 ? "disabled" : ""}>↑</button>
+                      <button type="button" class="mini-btn" data-move="1" ${i === count - 1 ? "disabled" : ""}>↓</button>
+                      <button type="button" class="mini-btn danger" data-del>Delete</button>
+                    </div>
+                  </div>
+                  <div class="dual-grid">
+                    ${["en", "tr"]
+                      .map((lang) => {
+                        const item = lang === "en" ? e : t;
+                        return `<div class="dual-col">
+                          ${fields
+                            .map((f) => {
+                              const rawVal = isLineList(f)
+                                ? (item[f] || []).join("\n")
+                                : isCommaList(f)
+                                ? (item[f] || []).join(", ")
+                                : (item[f] ?? "");
+                              const label = isLineList(f)
+                                ? `${f} (one per line)`
+                                : isCommaList(f)
+                                ? `${f} (comma-separated)`
+                                : f;
+                              if (isPathField(f)) {
+                                return `<div class="form-group">
+                                  <label class="form-label">${label} (${lang.toUpperCase()})</label>
+                                  <div class="path-check-row">
+                                    <input class="form-input" data-l="${lang}" data-f="${f}" value="${esc(rawVal)}" />
+                                    <span class="path-badge empty" data-badge="${lang}-${i}">…</span>
+                                  </div>
+                                </div>`;
+                              }
+                              if (isTextarea(f)) {
+                                return `<div class="form-group">
+                                  <label class="form-label">${label} (${lang.toUpperCase()})</label>
+                                  <textarea class="form-textarea" data-l="${lang}" data-f="${f}">${esc(rawVal)}</textarea>
+                                </div>`;
+                              }
+                              return `<div class="form-group">
+                                <label class="form-label">${label} (${lang.toUpperCase()})</label>
+                                <input class="form-input" data-l="${lang}" data-f="${f}" value="${esc(rawVal)}" />
+                              </div>`;
+                            })
+                            .join("")}
+                        </div>`;
+                      })
+                      .join("")}
+                  </div>
+                </div>
+              `;
+            })
+            .join("")}
+        `;
+
+        const checkAll = () => {
+          main.querySelectorAll("[data-f='pdfUrl']").forEach((inp) => {
+            const card = inp.closest(".dual-card");
+            const idx = card.dataset.idx;
+            const badge = card.querySelector(`[data-badge="${inp.dataset.l}-${idx}"]`);
+            verifyPath(inp.value, badge);
+          });
+        };
+        if (fields.includes("pdfUrl")) checkAll();
+        document.getElementById("checkAllPathsBtn")?.addEventListener("click", () => {
+          checkAll();
+          toast("Checked all PDF paths!", "info");
+        });
+
+        document.getElementById("addItemBtn").addEventListener("click", () => {
+          const id = `${sectionKey}-${Date.now()}`;
+          const blankEn = { id };
+          const blankTr = { id };
+          fields.forEach((f) => {
+            blankEn[f] = isLineList(f) || isCommaList(f) ? [] : "";
+            blankTr[f] = isLineList(f) || isCommaList(f) ? [] : "";
+          });
+          if (sectionKey === "certificates") {
+            blankEn.title = "New Certificate";
+            blankTr.title = "Yeni Sertifika";
+          } else if (sectionKey === "projects") {
+            blankEn.title = "New Project";
+            blankTr.title = "Yeni Proje";
+          } else if (sectionKey === "experience") {
+            blankEn.role = "New Role";
+            blankTr.role = "Yeni Rol";
+          } else if (sectionKey === "education") {
+            blankEn.school = "New University";
+            blankTr.school = "Yeni Üniversite";
+          }
+          data.en[sectionKey][listKey].unshift(blankEn);
+          data.tr[sectionKey][listKey].unshift(blankTr);
+          save();
+          render();
+        });
+
+        main.querySelectorAll(".dual-card").forEach((card) => {
+          const idx = Number(card.dataset.idx);
+          card.querySelectorAll("[data-move]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const delta = Number(btn.dataset.move);
+              moveItem(data.en[sectionKey][listKey], idx, delta);
+              moveItem(data.tr[sectionKey][listKey], idx, delta);
+              save();
+              render();
+            });
+          });
+          card.querySelector("[data-del]").addEventListener("click", () => {
+            data.en[sectionKey][listKey].splice(idx, 1);
+            data.tr[sectionKey][listKey].splice(idx, 1);
+            save();
+            render();
+          });
+          card.querySelectorAll("[data-f]").forEach((inp) => {
+            inp.addEventListener("input", () => {
+              const lang = inp.dataset.l;
+              const f = inp.dataset.f;
+              const arr = data[lang][sectionKey][listKey];
+              if (!arr[idx]) arr[idx] = { id: `${sectionKey}-${idx}` };
+              if (isLineList(f)) arr[idx][f] = inp.value.split("\n").map((s) => s.trim()).filter(Boolean);
+              else if (isCommaList(f)) arr[idx][f] = inp.value.split(",").map((s) => s.trim()).filter(Boolean);
+              else arr[idx][f] = inp.value;
+
+              if (f === "pdfUrl") {
+                verifyPath(inp.value, card.querySelector(`[data-badge="${lang}-${idx}"]`));
+              }
+              save();
+            });
+          });
+        });
+      }
+
+      function field(label, lang, key, value) {
+        return `<div class="form-group">
+          <label class="form-label">${esc(label)}</label>
+          <input class="form-input" data-lang="${lang}" data-key="${key}" value="${esc(value)}" />
+        </div>`;
+      }
+
+      function textarea(label, lang, key, value, minH = 72) {
+        return `<div class="form-group">
+          <label class="form-label">${esc(label)}</label>
+          <textarea class="form-textarea" style="min-height:${minH}px" data-lang="${lang}" data-key="${key}">${esc(value)}</textarea>
+        </div>`;
+      }
+
+      function generateDataJsSource() {
+        const json = JSON.stringify(data, null, 2);
+        return `/**
+ * Portfolio Data Module (Bilingual: EN / TR)
+ * ---------------------------------------------------------------------------
+ * Exported from admin.html on ${new Date().toISOString().slice(0, 10)}.
+ * Replace your existing \`js/data.js\` with this file to make changes permanent.
+ */
+
+window.DEFAULT_PORTFOLIO_DATA = ${json};
+`;
+      }
+
+      document.getElementById("downloadBtn").addEventListener("click", () => {
+        const blob = new Blob([generateDataJsSource()], { type: "application/javascript;charset=utf-8" });
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
         a.href = url;
         a.download = "data.js";
+        document.body.appendChild(a);
         a.click();
+        a.remove();
         URL.revokeObjectURL(url);
-        showStatus("data.js indirildi! İndirilen dosyayı js/data.js üzerine kopyalayıp değiştirebilirsin.");
-      };
+        toast("Downloaded updated js/data.js!", "success");
+      });
 
-      document.getElementById("copyBtn").onclick = async () => {
-        const text = generateFileText();
+      document.getElementById("copyBtn").addEventListener("click", async () => {
         try {
-          await navigator.clipboard.writeText(text);
+          await navigator.clipboard.writeText(generateDataJsSource());
+          toast("js/data.js code copied to clipboard!", "success");
         } catch (e) {
-          outputCode.select();
-          document.execCommand("copy");
+          toast("Could not copy automatically.", "error");
         }
-        showStatus("Güncel data.js kodu panoya kopyalandı!");
-      };
+      });
 
-      renderForm();
+      document.getElementById("resetBtn").addEventListener("click", () => {
+        if (confirm("Reset all edits back to the current js/data.js file defaults?")) {
+          localStorage.removeItem(STORAGE_KEY_DATA);
+          data = deepClone(window.DEFAULT_PORTFOLIO_DATA);
+          render();
+          toast("Reset to js/data.js file defaults.", "info");
+        }
+      });
+
+      document.getElementById("themeBtn").addEventListener("click", () => {
+        const cur = document.documentElement.getAttribute("data-theme") || "dark";
+        applyTheme(cur === "dark" ? "light" : "dark");
+      });
+
+      document.querySelectorAll("[data-tab]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeTab = btn.dataset.tab;
+          document.querySelectorAll("[data-tab]").forEach((b) => b.classList.toggle("active", b === btn));
+          render();
+        });
+      });
+
+      applyTheme(localStorage.getItem(STORAGE_KEY_THEME) || "dark");
+      render();
     })();
   </script>
 </body>

@@ -1,58 +1,324 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title id="page-title">Portfolyo | Eren Şimşir</title>
-  <link rel="stylesheet" href="css/style.css" />
-  <script src="js/data.js" defer></script>
-  <script src="js/main.js" defer></script>
+  <title>Eren Şimşir — MIS (YBS) | AI Agent Systems, Data &amp; ERP Portfolio</title>
+  <meta name="description" content="Personal portfolio of Eren Şimşir (erensimsir.tr) — Management Information Systems (MIS/YBS) graduate specializing in AI Agent Systems, workflow automation, SQL/Power BI, Excel reporting, front-end development, and ERP solutions." />
+
+  <!-- Typography: Inter (UI) & JetBrains Mono (Data / Metrics / Tags) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Main Stylesheet (relative path for GitHub Pages subdirectory safety) -->
+  <link rel="stylesheet" href="./css/style.css" />
 </head>
-<body id="top">
-  <div class="layout">
-    <aside class="sidebar" id="sidebar" aria-label="İletişim ve Özet Bilgiler"></aside>
+<body>
+  <!-- Subtle Structured Background -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--1" aria-hidden="true"></div>
 
-    <main class="content">
-      <section class="section" id="about-section">
-        <h2 id="about-title">Hakkımda</h2>
-        <div id="about-content"></div>
-      </section>
+  <!-- Mobile Top Header (visible below 1024px) -->
+  <header class="mobile-header" id="mobileHeader">
+    <a href="#overview" class="mobile-brand">
+      <span class="brand-avatar" id="mobileAvatar"></span>
+      <span class="brand-name" id="mobileBrandName"></span>
+    </a>
+    <div class="mobile-actions">
+      <button type="button" class="icon-pill" id="mobileLangToggle" aria-label="Toggle language">TR</button>
+      <button type="button" class="icon-pill" id="mobileThemeToggle" aria-label="Toggle dark or light theme">
+        <span class="theme-icon" data-theme-icon></span>
+      </button>
+      <button type="button" class="icon-pill mobile-menu-btn" id="mobileMenuBtn" aria-label="Open navigation menu" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </header>
 
-      <section class="section" id="experience-section">
-        <h2 id="experience-title">Deneyim</h2>
-        <div id="experience-list" class="stack"></div>
-      </section>
+  <!-- Sidebar Overlay for Mobile -->
+  <div class="sidebar-overlay" id="sidebarOverlay" aria-hidden="true"></div>
 
-      <section class="section" id="education-section">
-        <h2 id="education-title">Eğitim</h2>
-        <div id="education-list" class="stack"></div>
-      </section>
-
-      <section class="section" id="skills-section">
-        <h2 id="skills-title">Yetenekler</h2>
-        <div id="skills-list" class="tags"></div>
-      </section>
-
-      <section class="section" id="languages-section">
-        <h2 id="languages-title">Dil</h2>
-        <div id="languages-list" class="grid-2"></div>
-      </section>
-
-      <section class="section" id="projects-section">
-        <div class="section-head">
-          <h2 id="projects-title">Projeler (PDF & Özet Kartlar)</h2>
-          <div id="project-filters" class="filter-bar" role="group" aria-label="Proje Filtreleri"></div>
+  <!-- Executive Sticky Sidebar Navigation -->
+  <aside class="sidebar" id="sidebar" aria-label="Primary navigation">
+    <div class="sidebar-top">
+      <a href="#overview" class="sidebar-brand">
+        <div class="brand-avatar" id="sidebarAvatar"></div>
+        <div class="brand-meta">
+          <div class="brand-name" id="sidebarName"></div>
+          <div class="brand-sub" id="sidebarSub"></div>
         </div>
-        <div id="projects-list" class="grid-2"></div>
-      </section>
+      </a>
+      <button type="button" class="sidebar-close" id="sidebarClose" aria-label="Close navigation menu">&times;</button>
+    </div>
 
-      <section class="section" id="certificates-section">
-        <h2 id="certificates-title">Sertifikalar</h2>
-        <div id="certificates-list" class="grid-2"></div>
-      </section>
+    <div class="status-pill" id="statusPill">
+      <span class="status-dot"></span>
+      <span id="statusText"></span>
+    </div>
 
-      <footer class="site-footer" id="site-footer"></footer>
-    </main>
+    <nav class="sidebar-nav" id="sidebarNav">
+      <!-- Populated dynamically by ./js/app.js -->
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="control-row">
+        <button type="button" class="control-btn" id="langToggle" title="Switch language (EN / TR)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <span id="langToggleLabel">TR</span>
+        </button>
+        <button type="button" class="control-btn" id="themeToggle" title="Toggle Dark / Light theme">
+          <span class="theme-icon" data-theme-icon></span>
+          <span id="themeToggleLabel">Light</span>
+        </button>
+      </div>
+
+      <div class="sidebar-socials" id="sidebarSocials">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Workspace Content -->
+  <main class="main-content" id="mainContent">
+    <!-- SECTION 1: HERO / OVERVIEW -->
+    <section class="section hero-section" id="overview">
+      <div class="hero-grid">
+        <div class="hero-left">
+          <div class="hero-eyebrow">
+            <span class="mono-badge" id="heroGreeting"></span>
+            <span class="availability-chip" id="heroAvailability"></span>
+          </div>
+
+          <h1 class="hero-title" id="heroName"></h1>
+          <p class="hero-role" id="heroRole"></p>
+
+          <div class="badge-group" id="heroRoleBadges">
+            <!-- Populated dynamically -->
+          </div>
+
+          <p class="hero-tagline" id="heroTagline"></p>
+
+          <div class="hero-actions">
+            <a href="./CV/cv.pdf" class="btn btn-primary" id="heroDownloadCv" download>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span id="heroCvLabel"></span>
+            </a>
+
+            <button type="button" class="btn btn-secondary" id="heroCopyEmail">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span id="heroCopyLabel"></span>
+            </button>
+
+            <a href="#projects" class="btn btn-ghost" id="heroExploreProjects">
+              <span id="heroProjectsLabel"></span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Static High-Contrast Executive Summary Card (replaces removed 3D scene) -->
+        <aside class="hero-summary-card card" id="heroSummaryCard" aria-label="Executive profile summary">
+          <div class="summary-header">
+            <span class="mono-badge" id="summaryBadge"></span>
+            <span class="summary-domain mono" id="summaryDomain">erensimsir.tr</span>
+          </div>
+
+          <h2 class="summary-heading" id="summaryHeading"></h2>
+
+          <div class="summary-list" id="summaryItems">
+            <!-- Populated dynamically by ./js/app.js -->
+          </div>
+
+          <div class="summary-footer" id="summaryFooter">
+            <!-- Populated dynamically -->
+          </div>
+        </aside>
+      </div>
+
+      <!-- Executive KPI Metric Strip -->
+      <div class="metrics-strip" id="heroMetrics">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+
+    <!-- SECTION 2: ABOUT ME -->
+    <section class="section" id="about">
+      <div class="section-header">
+        <span class="section-index mono">01</span>
+        <div>
+          <h2 class="section-title" id="aboutTitle"></h2>
+          <p class="section-subtitle" id="aboutSubtitle"></p>
+        </div>
+      </div>
+
+      <div class="about-layout">
+        <div class="card about-card">
+          <p class="about-lead" id="aboutLead"></p>
+          <div id="aboutParagraphs" class="about-body"></div>
+        </div>
+
+        <div class="highlights-grid" id="aboutHighlights">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: EXPERIENCE -->
+    <section class="section" id="experience">
+      <div class="section-header">
+        <span class="section-index mono">02</span>
+        <div>
+          <h2 class="section-title" id="experienceTitle"></h2>
+          <p class="section-subtitle" id="experienceSubtitle"></p>
+        </div>
+      </div>
+
+      <div class="timeline" id="experienceTimeline">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+
+    <!-- SECTION 4: EDUCATION -->
+    <section class="section" id="education">
+      <div class="section-header">
+        <span class="section-index mono">03</span>
+        <div>
+          <h2 class="section-title" id="educationTitle"></h2>
+          <p class="section-subtitle" id="educationSubtitle"></p>
+        </div>
+      </div>
+
+      <div class="education-grid" id="educationGrid">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+
+    <!-- SECTION 5: SKILLS -->
+    <section class="section" id="skills">
+      <div class="section-header">
+        <span class="section-index mono">04</span>
+        <div>
+          <h2 class="section-title" id="skillsTitle"></h2>
+          <p class="section-subtitle" id="skillsSubtitle"></p>
+        </div>
+      </div>
+
+      <div class="skills-grid" id="skillsGrid">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+
+    <!-- SECTION 6: PROJECTS -->
+    <section class="section" id="projects">
+      <div class="section-header">
+        <span class="section-index mono">05</span>
+        <div>
+          <h2 class="section-title" id="projectsTitle"></h2>
+          <p class="section-subtitle" id="projectsSubtitle"></p>
+        </div>
+      </div>
+
+      <div class="filter-bar" id="projectFilters" role="tablist" aria-label="Filter projects by tool">
+        <!-- Populated dynamically -->
+      </div>
+
+      <div class="projects-grid" id="projectsGrid">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+
+    <!-- SECTION 7: CERTIFICATES -->
+    <section class="section" id="certificates">
+      <div class="section-header">
+        <span class="section-index mono">06</span>
+        <div>
+          <h2 class="section-title" id="certificatesTitle"></h2>
+          <p class="section-subtitle" id="certificatesSubtitle"></p>
+        </div>
+      </div>
+
+      <div class="certificates-grid" id="certificatesGrid">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+
+    <!-- SECTION 8: CONTACT -->
+    <section class="section" id="contact">
+      <div class="section-header">
+        <span class="section-index mono">07</span>
+        <div>
+          <h2 class="section-title" id="contactTitle"></h2>
+          <p class="section-subtitle" id="contactSubtitle"></p>
+        </div>
+      </div>
+
+      <div class="contact-card card">
+        <div class="contact-left">
+          <h3 class="contact-heading" id="contactCardTitle"></h3>
+          <p class="contact-text" id="contactCardText"></p>
+          <div class="contact-actions">
+            <button type="button" class="btn btn-primary" id="contactCopyEmailBtn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span id="contactCopyLabel"></span>
+            </button>
+            <a href="./CV/cv.pdf" class="btn btn-secondary" id="contactCvBtn" download>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span id="contactCvLabel"></span>
+            </a>
+          </div>
+        </div>
+
+        <div class="contact-right" id="contactInfoList">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <p class="footer-copy">&copy; <span id="footerYear">2026</span> <span id="footerName"></span> · <a href="https://erensimsir.tr" target="_blank" rel="noopener noreferrer" class="text-link">erensimsir.tr</a>. <span id="footerNote"></span></p>
+        <div class="footer-links">
+          <a href="#overview" class="text-link" id="footerTopBtn"></a>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Floating Back to Top Button -->
+  <button type="button" class="back-to-top" id="backToTop" aria-label="Back to top" title="Back to top">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+
+  <!-- PDF Preview Modal -->
+  <div class="modal-backdrop" id="pdfModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="pdfModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <h3 class="modal-title" id="pdfModalTitle"></h3>
+          <p class="modal-subtitle mono" id="pdfModalPath"></p>
+        </div>
+        <button type="button" class="modal-close" id="pdfModalClose" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="pdf-notice" id="pdfModalNotice"></div>
+        <div class="pdf-missing-state" id="pdfMissingState" hidden></div>
+        <iframe id="pdfModalFrame" title="PDF Preview" class="pdf-frame"></iframe>
+      </div>
+      <div class="modal-footer">
+        <a href="#" id="pdfModalOpenTab" target="_blank" rel="noopener noreferrer" class="btn btn-ghost"></a>
+        <a href="#" id="pdfModalDownload" download class="btn btn-primary"></a>
+        <button type="button" class="btn btn-secondary" id="pdfModalCloseBtn"></button>
+      </div>
+    </div>
   </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Modular Portfolio Scripts (zero 3D/heavy external deps) -->
+  <script src="./js/data.js" defer></script>
+  <script src="./js/app.js" defer></script>
 </body>
 </html>
